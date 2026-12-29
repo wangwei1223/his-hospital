@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: his-server
+  profiles:
+    default: dev
+  datasource:
+    url: ${HIS_DB_URL:jdbc:postgresql://localhost:5432/his}
+    username: ${HIS_DB_USER:his}
+    password: ${HIS_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 30
+  data:
+    redis:
+      host: ${HIS_REDIS_HOST:localhost}
+      port: ${HIS_REDIS_PORT:6379}
+      password: ${HIS_REDIS_PASSWORD:}
+  flyway:
+    locations: classpath:db/migration
+  messages:
+    basename: messages
+    fallback-to-system-locale: false
+  jackson:
+    time-zone: Asia/Shanghai
+  servlet:
+    multipart:
+      # 批量导入文件上限 5 MB（ImportService.MAX_FILE_BYTES）
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      # 实体总是先读后改，更新时写入全部字段（含 null），否则“清空”操作不会生效
+      update-strategy: always
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+his:
+  emg:
+    # 离线应急：MAIN 主系统 / EMERGENCY 应急服务器。同步密钥两端相同、至少 16 位，生产只能由环境变量提供；为空时同步与上传关闭
+    mode: ${HIS_EMG_MODE:MAIN}
+    code: ${HIS_EMG_CODE:01}
+    main-url: ${HIS_EMG_MAIN_URL:}
+    key: ${HIS_EMG_KEY:}
+    sync-minutes: ${HIS_EMG_SYNC_MINUTES:30}
+    schedule-days: ${HIS_EMG_SCHEDULE_DAYS:3}
+  crypto:
+    # 生产环境必须通过环境变量提供，见 docs/deployment.md
+    sm4-key: ${HIS_SM4_KEY:}
+    hmac-key: ${HIS_HMAC_KEY:}
+  init:
+    # 首次启动创建三员账号时使用的初始口令；首次登录强制修改
+    admin-password: ${HIS_INIT_ADMIN_PASSWORD:}
+  ext:
+    # 外部接口模式：SIM 模拟服务 / REAL 真实接口（一期未实现）。签名密钥等生产值只能通过环境变量提供
+    mode:
+      INSURANCE: ${HIS_INS_MODE:SIM}
+      PAYMENT: ${HIS_PAY_MODE:SIM}
+      EINVOICE: ${HIS_EINV_MODE:SIM}
+      LIS: ${HIS_LIS_MODE:SIM}
+      PACS: ${HIS_PACS_MODE:SIM}
+    insurance:
+      fixmedins-code: ${HIS_INS_FIXMEDINS_CODE:H44030500001}
+      fixmedins-name: ${HIS_INS_FIXMEDINS_NAME:演示综合医院}
+      mdtrt-area-admvs: ${HIS_INS_ADMVS:440305}
+      infver: ${HIS_INS_INFVER:V1.0}
+    payment:
+      merchant-id: ${HIS_PAY_MCH_ID:SIM1000000001}
+      # 为空时模拟模式每次启动随机生成
+      key: ${HIS_PAY_KEY:}
+    einvoice:
+      app-id: ${HIS_EINV_APP_ID:SIMAPP001}
+      key: ${HIS_EINV_KEY:}
+      seller-name: ${HIS_EINV_SELLER_NAME:演示综合医院}
+      seller-tax-no: ${HIS_EINV_TAX_NO:91440300SIM0000001}

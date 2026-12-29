@@ -1,0 +1,25 @@
+# 开发环境依赖：PostgreSQL + Redis
+# 启动：docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: his-postgres
+    environment:
+      POSTGRES_DB: his
+      POSTGRES_USER: his
+      POSTGRES_PASSWORD: his_dev_pwd
+      TZ: Asia/Shanghai
+    ports:
+      - "5432:5432"
+    volumes:
+      - his-pg-data:/var/lib/postgresql/data
+    restart: unless-stopped
+  redis:
+    image: redis:7
+    container_name: his-redis
+    command: ["redis-server", "--requirepass", "his_dev_pwd"]
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+volumes:
+  his-pg-data:

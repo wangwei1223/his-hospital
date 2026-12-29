@@ -1,0 +1,23 @@
+:root {
+  --his-primary: #1f5fa8;
+  --his-sidebar: #10294a;
+  --his-bg: #f3f5f8;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+html, body, #app { height: 100%; margin: 0; }
+body { background: var(--his-bg); color: #1f2329; font-size: 14px; }
+.page { padding: 16px; }
+.card { background: #fff; border-radius: 6px; padding: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar .spacer { flex: 1; }
+/* 日期区间框按 style 宽度显示（默认会按占位文字撑开） */
+.toolbar .el-date-editor--daterange { flex: none; }
+.toolbar .el-range-editor .el-range-input { min-width: 0; }
+.pager { display: flex; justify-content: flex-end; margin-top: 12px; }
+.hint { color: #8a919f; font-size: 12px; line-height: 1.6; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.el-table .cell { white-space: nowrap; }
+/* 对话框不超出视口：正文区内滚动，标题和底部按钮始终可见；矮屏（如 1366×768）整体上移（TC-102） */
+.el-dialog:not(.is-fullscreen) { display: flex; flex-direction: column; max-height: calc(100vh - var(--el-dialog-margin-top, 15vh) - 16px); margin-bottom: 16px; }
+.el-dialog:not(.is-fullscreen) > .el-dialog__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+@media (max-height: 820px) { .el-dialog { --el-dialog-margin-top: 4vh; } }

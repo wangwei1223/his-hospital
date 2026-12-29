@@ -1,0 +1,25 @@
+# 开发 / 演示环境：加载虚拟医院演示数据。密钥仅供开发使用，严禁用于生产。
+spring:
+  datasource:
+    password: his_dev_pwd
+  data:
+    redis:
+      password: his_dev_pwd
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+
+his:
+  emg:
+    key: ${HIS_EMG_KEY:dev-only-emg-sync-key}
+  crypto:
+    sm4-key: 0123456789abcdeffedcba9876543210
+    hmac-key: dev-only-hmac-key-change-me
+  init:
+    admin-password: Admin@123456
+  demo:
+    enabled: true
+    password: Demo@123456
+
+logging:
+  level:
+    com.his: debug
